@@ -1,3 +1,272 @@
+# Filipino Cookbook API
+
+A RESTful API developed using PHP, Slim Framework, and MySQL for managing and retrieving information about Filipino foods, categories, origins, and ingredients.
+
+The API provides endpoints for retrieving food information, searching for foods, filtering foods, retrieving categories and ingredients, and adding new Filipino food records.
+
+---
+
+# Features
+
+The Filipino Cookbook API provides the following features:
+
+- Get all Filipino foods
+- Get a specific food by ID
+- Search foods by name
+- Get foods by category
+- Get foods by origin
+- Get foods by ingredient
+- Get all categories
+- Get all ingredients
+- Add a new food
+- Retrieve food ingredients
+- Bearer token authentication
+- JSON responses
+- Prepared SQL statements
+- Input validation
+- Error handling
+- HTTP status codes
+- SQL database integration
+
+---
+
+# Technologies Used
+
+- PHP
+- Slim Framework
+- MySQL
+- SQLyog
+- XAMPP
+- Composer
+- Thunder Client
+- Apache
+
+---
+
+# Requirements
+
+Before installing the API, make sure the following are installed:
+
+- XAMPP
+- PHP
+- Composer
+- MySQL
+- SQLyog
+- Visual Studio Code
+- Thunder Client extension for Visual Studio Code
+
+---
+
+# Project Structure
+
+The project is organized as follows:
+
+```text
+filipino-cookbook-api/
+│
+├── database/
+│   └── filipino_cookbook_api.sql
+│
+├── public/
+│   ├── .htaccess
+│   └── index.php
+│
+├── screenshots/
+│   ├── get-foods-by-category.png
+│   ├── get-foods-by-origin.png
+│   └── get-foods-by-ingredient.png
+│
+├── .gitignore
+├── composer.json
+├── composer.lock
+├── config.example.php
+└── README.md
+```
+
+
+---
+
+# PART 1 — Installation
+
+# Installation
+
+## Step 1: Download or Clone the Project
+
+Clone the repository using Git:
+
+```bash
+git clone https://github.com/Ikolaii/filipino-cookbook-api-dela-cruz.git
+```
+
+---
+
+# PART 2 — Database Setup
+
+## Database Setup
+
+This project uses MySQL and SQLyog for database management.
+
+### 1. Start MySQL
+
+Open XAMPP and start MySQL.
+
+### 2. Create the Database
+
+Open SQLyog and connect to the MySQL server.
+
+Run:
+
+```sql
+CREATE DATABASE filipino_cookbook_api;
+```
+
+### 3. Import the Database
+
+Select the `filipino_cookbook_api` database.
+
+In SQLyog, select:
+
+**Tools → Restore From SQL Dump**
+
+Select:
+
+```text
+database/filipino_cookbook_api.sql
+```
+
+Then run the import.
+
+### 4. Verify the Tables
+
+The database should contain:
+
+- `categories`
+- `foods`
+- `food_ingredients`
+- `ingredients`
+- `origins`
+
+
+---
+
+# PART 3 — Configuration
+
+# Configuration
+
+The API uses a local configuration file for database and authentication settings.
+
+## Step 1: Create the Configuration File
+
+Copy:
+
+```text
+config.example.php
+```
+
+
+and rename the copy to:
+```text
+config.php
+```
+
+## Step 2: Configure the Database
+
+```php
+    <?php
+
+    return [
+        'database' => [
+            'host' => 'localhost',
+            'dbname' => 'filipino_cookbook_api',
+            'username' => 'YOUR_DATABASE_USERNAME',
+            'password' => 'YOUR_DATABASE_PASSWORD'
+        ],
+
+        'api_token' => 'YOUR_API_TOKEN'
+    ];
+```
+
+
+---
+
+# PART 4 — Authentication
+
+# Authentication
+
+The API endpoints are protected using Bearer Token Authentication.
+
+A valid Authorization header must be included when accessing protected API endpoints.
+
+Use:
+
+```text
+Authorization: Bearer YOUR_API_TOKEN
+```
+---
+
+
+---
+
+# PART 5 — API Base URL
+
+# API Base URL
+
+When running the API through XAMPP, the base URL is:
+
+```text
+http://localhost/filipino-cookbook-api/public
+```
+
+---
+
+
+---
+
+# PART 6 — Existing API Endpoints
+
+# API Endpoints
+
+All `/api` endpoints require a valid Bearer token.
+
+## 1. Get All Foods
+
+**Method:**
+
+```text
+GET /api/foods
+```
+
+## 2. Get Food by ID
+**Method:**
+
+```text
+GET /api/foods/{id}
+```
+
+## 3. Search Food by Name
+**Method:**
+
+```text
+GET /api/foods/search/{name}
+```
+
+## 4. Get All Categories
+**Method:**
+
+```text
+GET /api/categories
+```
+
+## 5. Get All Ingredients
+**Method:**
+
+```text
+GET /api/ingredients
+```
+---
+
+# PART 7 — Optional API Enhancements
+
 # Optional API Enhancements
 
 ## Description of the Enhancement
@@ -89,7 +358,7 @@ The `.htaccess` file is used to allow Apache to properly route API requests thro
 All /api endpoints require a valid Bearer token.
 
 **Example:**
-    Authorization: Bearer dmmmsu-cookbook-token-2026
+    Authorization: Bearer [YOUR_API_TOKEN]
 
 *Requests without a valid token return:*
     401 Unauthorized
@@ -134,6 +403,28 @@ Database and server error details are not returned to the API user.
 
 Instead of exposing database or server information, the API returns a general error message.
 
+
+---
+
+# PART 8 — HTTP Status Codes
+
+# HTTP Status Codes
+
+The API uses appropriate HTTP status codes.
+
+| Status Code | Meaning |
+|---|---|
+| `200` | Request successful |
+| `201` | Food successfully created |
+| `400` | Invalid or missing required data |
+| `401` | Unauthorized access |
+| `404` | Requested food or resource was not found |
+| `500` | Internal server error |
+
+---
+
+# PART 9 - Testing the Enhancement
+
 ## Instructions for Testing the Enhancement
 
 **Requirements**
@@ -148,13 +439,6 @@ Instead of exposing database or server information, the API returns a general er
     6. Composer dependencies are installed.
     7. Thunder Client is installed in Visual Studio Code.
 
-### Step 1: Start XAMPP
-
-Open XAMPP Control Panel.
-
-**Start:**
-    Apache
-    MySQL
 
 ### Step 1: Start XAMPP
 
@@ -174,7 +458,7 @@ Create a new request.
 ### Step 3: Add the Authorization Header
 
 **Add the following header:**
-    Authorization: Bearer dmmmsu-cookbook-token-2026
+    Authorization: Bearer [YOUR_API_TOKEN]
 
 ### Step 4: Test Get Foods by Category
 
@@ -215,59 +499,57 @@ The API should return foods containing the selected ingredient.
 
 ---
 
+# PART 10 — Screenshots
 
-## Database Setup
+# Screenshots
 
-This project uses MySQL and SQLyog for database management.
+Successful endpoint testing screenshots are stored in the `screenshots` folder.
 
-### 1. Start MySQL
+Current screenshots include:
 
-Open XAMPP and start MySQL.
+- Get Foods by Category
+- Get Foods by Origin
+- Get Foods by Ingredient
 
-### 2. Create the Database
-
-Open SQLyog and connect to the MySQL server.
-
-Run:
-
-```sql
-CREATE DATABASE filipino_cookbook_api;
-```
-
-### 3. Import the Database
-
-Select the `filipino_cookbook_api` database.
-
-In SQLyog, select:
-
-**Tools → Restore From SQL Dump**
-
-Select:
+The screenshot files are:
 
 ```text
-database/filipino_cookbook_api.sql
+screenshots/
+├── get-foods-by-category.png
+├── get-foods-by-origin.png
+└── get-foods-by-ingredient.png
 ```
 
-Then run the import.
-
-### 4. Verify the Tables
-
-The database should contain:
-
-- `categories`
-- `foods`
-- `food_ingredients`
-- `ingredients`
-- `origins`
 
 ---
 
-## 5. One thing we should do before GitHub
+# PART 11 — Security and GitHub Protection
 
-Since you're using SQLyog, your current PHP connection is probably:
+# Security and GitHub Protection
 
-```php
-$host = "localhost";
-$dbname = "filipino_cookbook_api";
-$username = "root";
-$password = "";
+The project contains configuration files that may contain database credentials and authentication information.
+
+The following file is intentionally excluded from GitHub:
+
+```text
+config.php
+```
+
+
+# Optional API Enhancement Summary
+
+The three additional endpoints improve the Filipino Cookbook API by allowing users to filter food records according to:
+
+- Category
+- Origin
+- Ingredient
+
+These enhancements make the API more flexible and easier to use for applications that need specific Filipino food information rather than the complete list of foods.
+
+---
+
+# Ikolaii
+
+Filipino Cookbook API
+
+Developed as part of the API Development Activity.
